@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_night_ink">#0E1530</color>
+    <color name="widget_moon_paper">#F5F3ED</color>
+    <color name="widget_quiet_mint">#7DD3C7</color>
+    <color name="widget_dawn">#FFB37A</color>
+    <color name="widget_muted">#C8CAD7</color>
+    <color name="widget_divider">#3F496D</color>
+</resources>
