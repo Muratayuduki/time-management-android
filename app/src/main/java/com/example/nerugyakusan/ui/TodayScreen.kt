@@ -134,11 +134,22 @@ private fun NightArcPanel(plan: WakePlan?, bedtimePassed: Boolean) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.Top,
             ) {
-                TimeLabel("就寝目安", plan.bedtimeAt.format(TIME_FORMATTER), QuietMint)
-                TimeLabel("起床", plan.wakeAt.format(TIME_FORMATTER), Dawn, endAligned = true)
+                TimeLabel(
+                    label = "就寝目安",
+                    time = plan.bedtimeAt.format(TIME_FORMATTER),
+                    color = QuietMint,
+                    modifier = Modifier.weight(1f),
+                )
+                TimeLabel(
+                    label = "起床",
+                    time = plan.wakeAt.format(TIME_FORMATTER),
+                    color = Dawn,
+                    modifier = Modifier.weight(1f),
+                    endAligned = true,
+                )
             }
             if (bedtimePassed) {
                 Text(
@@ -157,7 +168,7 @@ private fun NightArcPanel(plan: WakePlan?, bedtimePassed: Boolean) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(116.dp)
-                    .padding(horizontal = 30.dp, vertical = 6.dp),
+                    .padding(horizontal = 30.dp, vertical = 8.dp),
             )
             Text(
                 plan.wakeAt.format(DATE_FORMATTER) +
@@ -174,13 +185,18 @@ private fun TimeLabel(
     label: String,
     time: String,
     color: Color,
+    modifier: Modifier = Modifier,
     endAligned: Boolean = false,
 ) {
-    Column(horizontalAlignment = if (endAligned) Alignment.End else Alignment.Start) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = if (endAligned) Alignment.End else Alignment.Start,
+    ) {
         Text(label, color = color, style = MaterialTheme.typography.labelLarge)
         Text(
             time,
             color = MoonPaper,
+            maxLines = 1,
             style = MaterialTheme.typography.displayLarge,
         )
     }
@@ -201,7 +217,9 @@ private fun NightArc(
         modifier = modifier.semantics { contentDescription = description },
     ) {
         val strokeWidth = 9.dp.toPx()
-        val diameter = minOf(size.width, size.height * 1.75f)
+        val markerRadius = 9.dp.toPx()
+        val diameter = (minOf(size.width, size.height) - markerRadius * 2f)
+            .coerceAtLeast(0f)
         val arcSize = Size(diameter, diameter)
         val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
         drawArc(
@@ -228,7 +246,7 @@ private fun NightArc(
         val startPoint = pointOnCircle(center, radius, startDegrees)
         val endPoint = pointOnCircle(center, radius, startDegrees + sweepDegrees)
         drawCircle(QuietMint, radius = 7.dp.toPx(), center = startPoint)
-        val triangleRadius = 9.dp.toPx()
+        val triangleRadius = markerRadius
         val triangle = Path().apply {
             moveTo(endPoint.x, endPoint.y - triangleRadius)
             lineTo(endPoint.x - triangleRadius, endPoint.y + triangleRadius)

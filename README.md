@@ -26,6 +26,19 @@ AndroidとSamsungの省電力制御により、バックグラウンド更新は
 
 手動更新だけの場合、アプリを閉じている間の追加消費はほぼありません。自動更新では最大96回/日の確認要求がありますが、処理は端末内の使用履歴の読取りとウィジェット更新だけです。正確な電池消費率は端末設定と利用状況で変わるため、S25で24時間計測して確認します。
 
+## Galaxy S25へ常用版をインストールする
+
+常用版には、プロジェクト専用のリリース署名を使用します。`signing/time-management-release.p12` と `keystore.properties` がそろった環境で、USB接続したS25へインストールする場合は次のコマンドを実行します。
+
+```powershell
+.\gradlew.bat assembleRelease
+adb -d install -r app\build\outputs\apk\release\app-release.apk
+```
+
+インストール後はUSB接続を外しても、端末を再起動してもアプリは残ります。更新版も同じ署名鍵で署名すると、端末内の設定を残したまま上書きできます。
+
+`signing/time-management-release.p12` と `keystore.properties` は秘密情報を含むためGit管理外です。この2ファイルを一組として、暗号化した別媒体へバックアップしてください。署名鍵を失うと同じアプリとして更新できず、アンインストールして入れ直すと端末内の設定も失われます。
+
 ## 別PCのAndroid Studioへ移行する
 
 1. `artifacts/time-management-android.zip` を別PCへコピーします。
@@ -33,14 +46,14 @@ AndroidとSamsungの省電力制御により、バックグラウンド更新は
 3. Android Studioで展開したフォルダを開きます。
 4. Gradle Syncの完了を待ちます。初回だけGradleと依存ライブラリのダウンロードが必要です。
 5. JDKはAndroid StudioのEmbedded JDK、またはJDK 17を選びます。
-6. 実行対象を `app`、接続先をGalaxy S25にしてRunを押します。
+6. 動作確認だけなら実行対象を `app`、接続先をGalaxy S25にしてRunを押します。常用版は前節の署名ファイルも安全に移し、`assembleRelease` で作成します。
 
 ZIPにはGradle Wrapperを含みます。`local.properties`、Android SDK、JDK、ビルドキャッシュ、`.idea`、`.git`は端末固有または再生成可能なため含めません。
 
 ## Galaxy S25で初回に行うこと
 
 1. 開発者向けオプションとUSBデバッグ、またはワイヤレスデバッグを有効にします。
-2. Android Studioからアプリを実行します。
+2. 前節のリリースAPKをインストールします。
 3. 起動時の案内に従い、通知、アラームとリマインダー、利用状況へのアクセスを許可します。
 4. ホーム画面を長押しし、「ウィジェット」から「時間管理」を追加します。
 
@@ -64,9 +77,10 @@ Android Studioでの実機接続手順は、[Android公式手順](https://develo
 .\gradlew.bat testDebugUnitTest
 .\gradlew.bat compileDebugAndroidTestKotlin
 .\gradlew.bat lintDebug assembleDebug
+.\gradlew.bat assembleRelease
 ```
 
-生成されるAPKは `app/build/outputs/apk/debug/app-debug.apk` です。
+デバッグAPKは `app/build/outputs/apk/debug/app-debug.apk`、署名済み常用版は `app/build/outputs/apk/release/app-release.apk` に生成されます。
 
 ## 技術資料
 

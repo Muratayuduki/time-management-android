@@ -2,7 +2,7 @@
     <string name="app_name">時間管理</string>
     <string name="widget_description">次の就寝時刻と監視アプリの本日の使用時間を表示します。</string>
     <string name="widget_content_description">時間管理の就寝時刻とアプリ使用時間</string>
-    <string name="widget_next_bedtime">次に休む</string>
+    <string name="widget_next_bedtime">就寝予定</string>
     <string name="widget_no_schedule">起床予定を設定してください</string>
     <string name="widget_no_apps">監視アプリは未設定です</string>
     <string name="widget_waiting_for_update">更新待ち</string>

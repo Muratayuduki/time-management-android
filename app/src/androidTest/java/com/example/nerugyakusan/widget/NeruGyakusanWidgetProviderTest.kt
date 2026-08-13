@@ -5,6 +5,8 @@ import android.content.ComponentName
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.nerugyakusan.R
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,5 +26,12 @@ class NeruGyakusanWidgetProviderTest {
             .any { it.provider == expected }
 
         assertTrue("ホーム画面ウィジェットがOSへ登録されていません。", isDeclared)
+    }
+
+    @Test
+    fun homeScreenWidgetUsesScheduledBedtimeLabel() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        assertEquals("就寝予定", context.getString(R.string.widget_next_bedtime))
     }
 }

@@ -18,3 +18,7 @@ local.properties
 /.gradle-user-home/
 /.local/
 /artifacts/
+
+# Private app-signing material
+/keystore.properties
+/signing/

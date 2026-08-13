@@ -5,9 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import com.example.nerugyakusan.domain.AppUsageRule
 import com.example.nerugyakusan.domain.SleepSettings
 import com.example.nerugyakusan.domain.UserSettings
@@ -41,6 +43,63 @@ class NeruGyakusanAppTest {
         composeRule.onNodeWithTag("notification_permission_button").assertIsDisplayed()
         composeRule.onNodeWithTag("exact_alarm_permission_button").assertIsDisplayed()
         composeRule.onNodeWithTag("usage_permission_button").assertIsDisplayed()
+    }
+
+    @Test
+    fun todayKeepsBedtimeAndWakeTimesAlignedWithoutOverlap() {
+        composeRule.setContent {
+            NeruGyakusanTheme {
+                NeruGyakusanApp(
+                    state = stateWithPlan(),
+                    actions = NoOpNeruGyakusanActions,
+                )
+            }
+        }
+
+        val bedtimeBounds = composeRule.onNodeWithText("22:30")
+            .fetchSemanticsNode().boundsInRoot
+        val wakeBounds = composeRule.onNodeWithText("05:30")
+            .fetchSemanticsNode().boundsInRoot
+
+        assertTrue(
+            "就寝目安と起床の時刻が縦にずれています。",
+            kotlin.math.abs(bedtimeBounds.top - wakeBounds.top) < 1f,
+        )
+        assertTrue(
+            "就寝目安と起床の時刻が重なっています。",
+            bedtimeBounds.right <= wakeBounds.left,
+        )
+    }
+
+    @Test
+    fun todayKeepsNightArcSmallAndBelowTimes() {
+        composeRule.setContent {
+            NeruGyakusanTheme {
+                NeruGyakusanApp(
+                    state = stateWithPlan(),
+                    actions = NoOpNeruGyakusanActions,
+                )
+            }
+        }
+
+        val bedtimeBounds = composeRule.onNodeWithText("22:30")
+            .fetchSemanticsNode().boundsInRoot
+        val wakeBounds = composeRule.onNodeWithText("05:30")
+            .fetchSemanticsNode().boundsInRoot
+        val arcBounds = composeRule
+            .onNodeWithContentDescription("22:30から05:30まで、7時間の夜の弧")
+            .fetchSemanticsNode().boundsInRoot
+        val minimumGap = with(composeRule.density) { 8.dp.toPx() }
+        val maximumArcHeight = with(composeRule.density) { 100.dp.toPx() }
+
+        assertTrue(
+            "夜のグラフが時刻表示に重なっています。",
+            arcBounds.top >= maxOf(bedtimeBounds.bottom, wakeBounds.bottom) + minimumGap,
+        )
+        assertTrue(
+            "夜のグラフがS25の画面幅に対して大きすぎます。",
+            arcBounds.height <= maximumArcHeight,
+        )
     }
 
     @Test

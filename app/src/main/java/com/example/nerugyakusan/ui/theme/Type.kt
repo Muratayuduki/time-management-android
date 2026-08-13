@@ -10,8 +10,8 @@ val NeruTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.Monospace,
         fontWeight = FontWeight.Medium,
-        fontSize = 54.sp,
-        lineHeight = 58.sp,
+        fontSize = 44.sp,
+        lineHeight = 48.sp,
         letterSpacing = (-1).sp,
     ),
     headlineLarge = TextStyle(
