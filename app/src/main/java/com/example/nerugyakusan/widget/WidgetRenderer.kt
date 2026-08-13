@@ -4,7 +4,7 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
-import android.view.View
+import android.net.Uri
 import android.widget.RemoteViews
 import com.example.nerugyakusan.MainActivity
 import com.example.nerugyakusan.R
@@ -29,25 +29,23 @@ object WidgetRenderer {
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+        val usageListIntent = Intent(context, WidgetUsageRemoteViewsService::class.java).apply {
+            putStringArrayListExtra(
+                WidgetUsageRemoteViewsService.EXTRA_USAGE_LINES,
+                ArrayList(model.usageLines),
+            )
+            data = Uri.Builder()
+                .scheme("nerugyakusan")
+                .authority("widget-usage")
+                .appendQueryParameter("content", model.usageLines.hashCode().toString())
+                .appendQueryParameter("updated", model.updatedText)
+                .build()
+        }
         return RemoteViews(context.packageName, R.layout.neru_gyakusan_widget).apply {
             setTextViewText(R.id.widget_bedtime, model.bedtimeText)
             setTextViewText(R.id.widget_plan_summary, model.planSummaryText)
             setTextViewText(R.id.widget_updated, model.updatedText)
-            setTextViewText(R.id.widget_more_apps, model.moreAppsText.orEmpty())
-            setViewVisibility(
-                R.id.widget_more_apps,
-                if (model.moreAppsText == null) View.INVISIBLE else View.VISIBLE,
-            )
-            val lineIds = intArrayOf(
-                R.id.widget_usage_line_1,
-                R.id.widget_usage_line_2,
-                R.id.widget_usage_line_3,
-            )
-            lineIds.forEachIndexed { index, viewId ->
-                val line = model.usageLines.getOrNull(index)
-                setTextViewText(viewId, line.orEmpty())
-                setViewVisibility(viewId, if (line == null) View.GONE else View.VISIBLE)
-            }
+            setRemoteAdapter(R.id.widget_usage_list, usageListIntent)
             setOnClickPendingIntent(R.id.widget_root, openApp)
             setContentDescription(
                 R.id.widget_root,

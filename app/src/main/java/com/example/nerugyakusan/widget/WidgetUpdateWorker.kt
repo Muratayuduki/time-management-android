@@ -34,7 +34,6 @@ class WidgetUpdateWorker(
                     bedtimeText = "--:--",
                     planSummaryText = "設定を読み取れません",
                     usageLines = listOf("アプリを開いて設定を確認してください"),
-                    moreAppsText = null,
                     updatedText = "更新停止",
                 ),
             )

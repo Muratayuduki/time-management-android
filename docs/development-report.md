@@ -44,7 +44,7 @@
 | `testDebugUnitTest` | 成功 |
 | `compileDebugAndroidTestKotlin` | 成功 |
 | `connectedDebugAndroidTest` | Android 17のPixel 7エミュレーターをGalaxy S25相当の360dp幅に設定し、時刻の非重複・整列とウィジェット文言を含む11件が成功 |
-| Galaxy S25 | 専用リリース署名版1.0.2をSM-S931Zのユーザー0へ上書きし、起動を確認。権限、バックグラウンドジョブ3件、ウィジェット提供者は1.0.1時点で確認済み。再起動と消費電力は未検証 |
+| Galaxy S25 | 専用リリース署名版1.0.3をSM-S931Zのユーザー0へ上書きし、起動に成功。1.0.3では登録アプリをスクロール一覧で全件表示する実装へ変更し、利用者の指定により追加検証は省略。権限、バックグラウンドジョブ3件、ウィジェット提供者は1.0.1時点で確認済み。再起動と消費電力は未検証 |
 | 起動時許可案内 | 「通知の許可」「1 / 3」「通知を許可」を画面で確認 |
 | ウィジェット登録 | `AppWidgetManager.installedProviders`で提供者を確認 |
 | 表示名 | `app_name=時間管理`、旧表示名の残存0件 |
@@ -53,7 +53,7 @@
 | `assembleDebug` | 成功、Debug APK 12,459,620バイトを生成 |
 | `assembleRelease` | 成功、専用の4,096ビットRSA鍵で署名したRelease APKを生成 |
 
-単体テストは22件すべて成功した。Debug APKの生成先は `app/build/outputs/apk/debug/app-debug.apk`、常用版は `app/build/outputs/apk/release/app-release.apk` である。前版1.0.1（versionCode 2）はAPK Signature Scheme v2で検証に成功し、SHA-256は `42DA86B62CC1A0516FDCEA032B4C3BF0E574AD0972DE2B0B05CAE5B0B41AECF5` だった。グラフ縮小版1.0.2（versionCode 3）は生成とGalaxy S25への上書き・起動に成功し、利用者の指定により追加検証は省略した。生成物のメタデータでアプリIDが `com.example.timemanagement`、minSdkが26であることを確認した。
+単体テストは22件すべて成功した。Debug APKの生成先は `app/build/outputs/apk/debug/app-debug.apk`、常用版は `app/build/outputs/apk/release/app-release.apk` である。前版1.0.1（versionCode 2）はAPK Signature Scheme v2で検証に成功し、SHA-256は `42DA86B62CC1A0516FDCEA032B4C3BF0E574AD0972DE2B0B05CAE5B0B41AECF5` だった。グラフ縮小版1.0.2（versionCode 3）は生成とGalaxy S25への上書き・起動に成功し、利用者の指定により追加検証は省略した。ウィジェット全件表示版1.0.3（versionCode 4）も生成とGalaxy S25への上書き・起動に成功し、追加検証とレビューは利用者の指定により省略した。生成物のメタデータでアプリIDが `com.example.timemanagement`、minSdkが26であることを確認した。
 
 ## Android上の制約
 

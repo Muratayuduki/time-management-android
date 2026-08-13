@@ -39,7 +39,6 @@ class WidgetDisplayModelFactoryTest {
         assertEquals("22:30", model.bedtimeText)
         assertEquals("8/13 起床 05:30", model.planSummaryText)
         assertEquals(listOf("X  18 / 30分", "TikTok  12 / 45分"), model.usageLines)
-        assertEquals(null, model.moreAppsText)
         assertEquals("21:15更新", model.updatedText)
     }
 
@@ -57,7 +56,7 @@ class WidgetDisplayModelFactoryTest {
     }
 
     @Test
-    fun limitsVisibleAppsToThreeAndReportsTheRemainder() {
+    fun displaysAllRegisteredApps() {
         val rules = (1..5).map { index ->
             AppUsageRule("example.app.$index", "アプリ$index", 30, true)
         }
@@ -70,8 +69,16 @@ class WidgetDisplayModelFactoryTest {
             measuredAt = now.toInstant(),
         )
 
-        assertEquals(3, model.usageLines.size)
-        assertEquals("ほか2件", model.moreAppsText)
+        assertEquals(
+            listOf(
+                "アプリ1  0 / 30分",
+                "アプリ2  0 / 30分",
+                "アプリ3  0 / 30分",
+                "アプリ4  0 / 30分",
+                "アプリ5  0 / 30分",
+            ),
+            model.usageLines,
+        )
     }
 
     @Test
