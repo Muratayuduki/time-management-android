@@ -85,7 +85,10 @@ Android Studioでの実機接続手順は、[Android公式手順](https://develo
 ## 技術資料
 
 - [企画書](docs/proposal.md)
+- [機能要求一覧・MoSCoW分析](docs/requirements-moscow.md)
 - [仕様書](docs/spec.md)
 - [設計資料](docs/architecture.md)
 - [UI設計](docs/ui-design.md)
 - [開発レポート](docs/development-report.md)
+- [発表資料（最終調整版・HTML）](presentation/final-presentation.html)
+- [デモ動画（YouTube設定・ウィジェット表示まで）](presentation/time-management-demo.mp4)
